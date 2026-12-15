@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The app is one self-contained static page, `docs/index.html` (inline CSS and vanilla JS, no external resources, relative-path safe); `docs/` is served as-is by GitHub Pages. Why: no build step on Pages.
+- `src/routes/index.tsx` only embeds that file via a `?raw` import in an iframe. Change the app in `docs/index.html`, never reimplement it in React. Why: one implementation.
+- Frontend only: no backend, storage, external APIs or chart libraries; the backlog lives in page memory.
+- Tests in `src/test/rice-calculator.test.ts` run the script from `docs/index.html` in jsdom.
